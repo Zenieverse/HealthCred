@@ -1,6 +1,8 @@
 # HealthCred
 HealthCred — Privacy-First Health Credentials on Polkadot. HealthCred empowers patients to own and selectively share their medical data — securely, privately, and verifiably — using the Polkadot SDK, Substrate framework, and zero-knowledge proofs. Clinics issue verifiable credentials (like vaccination, lab results, or fitness data). Users store encrypted proofs in their wallets and disclose them only when necessary — e.g., to insurers or employers — without revealing sensitive data.
 
+https://gemini.google.com/share/3f5c6ecfff45
+
 Project Overview and Objectives
 Overview:
 HealthCred is a Web3 application that enables users to receive, store, and selectively share verifiable health credentials in a privacy-preserving manner. Leveraging Polkadot’s Substrate blockchain and zero-knowledge proofs (zk-SNARKs), HealthCred ensures sensitive health data remains private while still allowing verifiable proof of health status (e.g., vaccinations, test results).
