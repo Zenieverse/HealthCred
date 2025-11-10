@@ -1,6 +1,60 @@
 # HealthCred
 HealthCred — Privacy-First Health Credentials on Polkadot. HealthCred empowers patients to own and selectively share their medical data — securely, privately, and verifiably — using the Polkadot SDK, Substrate framework, and zero-knowledge proofs. Clinics issue verifiable credentials (like vaccination, lab results, or fitness data). Users store encrypted proofs in their wallets and disclose them only when necessary — e.g., to insurers or employers — without revealing sensitive data.
 
+Project Overview and Objectives
+Overview:
+HealthCred is a Web3 application that enables users to receive, store, and selectively share verifiable health credentials in a privacy-preserving manner. Leveraging Polkadot’s Substrate blockchain and zero-knowledge proofs (zk-SNARKs), HealthCred ensures sensitive health data remains private while still allowing verifiable proof of health status (e.g., vaccinations, test results).
+Objectives:
+User-Centric Privacy: Allow users to control and share health credentials without exposing sensitive data.
+Blockchain Verification: Anchor credentials on a Substrate blockchain for trustless verification.
+Zero-Knowledge Proofs: Enable users to generate proofs that verify their credentials without revealing underlying data.
+Seamless UX: Provide an intuitive, interactive, and visually guided interface for both patients and issuers.
+Interoperability: Support Polkadot-compatible wallets and future integration with other Parachain services.
+Instructions for Setup and Usage
+1. Backend (Rust)
+cd backend
+cargo build --release
+./target/release/healthcred-backend
+Runs a REST API for credential issuance and proof handling.
+Exposes endpoints:
+/issue – Issue a new credential.
+/generate_proof – Returns a zk proof (demo).
+2. Frontend (React + snarkjs)
+cd frontend
+npm install
+npm run run-proof-demo   # Generate JS zk proof demo
+npm run start            # Launch frontend interface
+Dashboard shows credentials, statuses, and proof generation.
+Allows users to click “Generate Proof” to simulate privacy-preserving verification.
+3. Substrate Node (Credential Registry)
+./scripts/build_substrate_node.sh
+docker run -p 9944:9944 healthcred-substrate-node:latest
+Runs the blockchain node for anchoring and tracking credential lifecycle.
+Supports issuing, verifying, and revoking credentials via the pallet.
+4. GitHub Automation
+./scripts/git_push.sh origin main
+Automates staging, committing, and pushing code to the remote repository.
+Integrated CI/CD builds backend, frontend, and Substrate node Docker images.
+Dependencies and Technologies Used
+Backend:
+Rust (latest stable version)
+Actix-web (HTTP server)
+serde / serde_json (JSON serialization)
+Docker (containerization)
+Frontend:
+React.js
+snarkjs (zero-knowledge proof generation)
+Node.js + npm
+CSS / Tailwind (or modern styling framework)
+Blockchain:
+Substrate Node Template
+Custom pallet: credential_registry
+Dockerized Substrate node
+Other Tools:
+IPFS (for encrypted storage of credential metadata)
+GitHub Actions (CI/CD)
+
+
 Vision statement:
 “Return control of health data to the user — not the servers.”
 
